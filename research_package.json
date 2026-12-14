@@ -1,0 +1,543 @@
+{
+  "metadata": {
+    "project": "Kali Linux Educational Chatbot Knowledge Base",
+    "version": "1.0",
+    "date_generated": "2025-08-17",
+    "disclaimer": "This data is for ethical, defensive, and educational use only. It does not contain runnable exploit code or instructions for unauthorized access.",
+    "estimated_token_count": 85000
+  },
+  "core_deliverables": {
+    "tool_list": [
+      {
+        "tool_name": "nmap",
+        "description": "Network Mapper for discovering hosts and services on a computer network.",
+        "use_case": "Defensive network inventory, security auditing, and verifying firewall rules in a lab environment. See manpage for flags."
+      },
+      {
+        "tool_name": "wireshark",
+        "description": "A widely-used network protocol analyzer.",
+        "use_case": "Analyzing network traffic to troubleshoot issues, learn network protocols, and identify anomalous activity in a controlled lab setting."
+      },
+      {
+        "tool_name": "metasploit-framework",
+        "description": "A framework for developing and executing security tools and exploits.",
+        "use_case": "Educational tool for understanding vulnerability concepts and testing defenses on intentionally vulnerable systems within an isolated lab."
+      },
+      {
+        "tool_name": "burp-suite",
+        "description": "An integrated platform for performing security testing of web applications.",
+        "use_case": "Learning web application security by intercepting and analyzing HTTP/S traffic to identify common vulnerabilities in a lab environment."
+      },
+      {
+        "tool_name": "john",
+        "description": "John the Ripper is a password recovery tool.",
+        "use_case": "Auditing password strength and demonstrating the importance of strong password policies in an educational context."
+      },
+      {
+        "tool_name": "hydra",
+        "description": "A parallelized network logon cracker.",
+        "use_case": "Demonstrating the risks of weak credentials and default passwords on services within a controlled lab."
+      },
+      {
+        "tool_name": "sqlmap",
+        "description": "An open-source penetration testing tool that automates the process of detecting and exploiting SQL injection flaws.",
+        "use_case": "Educating developers about SQL injection vulnerabilities by testing them on dedicated, vulnerable web applications like DVWA."
+      },
+      {
+        "tool_name": "aircrack-ng",
+        "description": "A suite of tools to assess Wi-Fi network security.",
+        "use_case": "Auditing the security of your own Wi-Fi network and learning about wireless security standards."
+      },
+      {
+        "tool_name": "autopsy",
+        "description": "A digital forensics platform and graphical interface for The Sleuth Kit and other digital forensics tools.",
+        "use_case": "Learning digital forensics by analyzing disk images from CTF challenges or practice data."
+      },
+      {
+        "tool_name": "volatility3",
+        "description": "An open-source memory forensics framework.",
+        "use_case": "Analyzing memory dumps from safe, non-malicious sample systems to learn incident response techniques."
+      }
+    ],
+    "concepts": [
+      {
+        "concept": "Network Scanning",
+        "definition": "The process of using tools to discover active hosts, open ports, and running services on a network. It is a foundational step for network mapping and security auditing.",
+        "resource": "https://nmap.org/book/man-brief-description.html",
+        "whitepaper": "https://www.sans.org/white-papers/33980/ (PDF)"
+      },
+      {
+        "concept": "Vulnerability Assessment",
+        "definition": "The systematic review of security weaknesses in an information system. It evaluates if the system is susceptible to any known vulnerabilities, assigns severity levels, and recommends remediation.",
+        "resource": "https://www.cisa.gov/cyber-hygiene-services",
+        "whitepaper": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-40r2.pdf (PDF)"
+      },
+      {
+        "concept": "Exploitation (Conceptual)",
+        "definition": "The act of leveraging a vulnerability to cause unintended or unanticipated behavior to occur on computer software, hardware, or something electronic. In a defensive context, this concept is studied to understand attack vectors and build better defenses.",
+        "resource": "https://attack.mitre.org/tactics/TA0002/",
+        "whitepaper": "https://cwe.mitre.org/documents/publications/A_Software_Security_Taxonomy.pdf (PDF)"
+      },
+      {
+        "concept": "Post-Exploitation (Conceptual)",
+        "definition": "The phase of a security assessment after initial access is gained. It involves understanding the compromised system's environment, escalating privileges, and identifying valuable data, purely for the purpose of reporting security gaps.",
+        "resource": "https://attack.mitre.org/tactics/TA0003/",
+        "whitepaper": "https://www.sans.org/white-papers/37102/ (PDF, requires SANS account)"
+      },
+      {
+        "concept": "Persistence (Conceptual)",
+        "definition": "A technique used by attackers to maintain access to a system across restarts or credential changes. Defenders study persistence mechanisms to detect and remove unauthorized access.",
+        "resource": "https://attack.mitre.org/tactics/TA0003/",
+        "whitepaper": "https://media.defense.gov/2021/Mar/18/2002601743/-1/-1/0/CSI-MITRE-ATTACK-FRAMEWORK.PDF (PDF)"
+      },
+      {
+        "concept": "Privilege Escalation (Conceptual)",
+        "definition": "The act of exploiting a bug, design flaw, or configuration oversight in an operating system or software application to gain elevated access to resources that are normally protected from an application or user.",
+        "resource": "https://attack.mitre.org/tactics/TA0004/",
+        "whitepaper": "https://www.sans.org/white-papers/34157/ (PDF, requires SANS account)"
+      },
+      {
+        "concept": "Lateral Movement (Conceptual)",
+        "definition": "Techniques that enable an adversary to access and control remote systems on a network, starting from an already compromised host. Understanding these techniques is critical for network segmentation and intrusion detection.",
+        "resource": "https://attack.mitre.org/tactics/TA0008/",
+        "whitepaper": "https://www.crowdstrike.com/wp-content/uploads/2019/03/WP_LateralMovement.pdf (PDF)"
+      },
+      {
+        "concept": "Digital Forensics",
+        "definition": "The process of uncovering and interpreting electronic data. The goal of the process is to preserve any evidence in its most original form while performing a structured investigation by collecting, identifying, and validating the digital information for the purpose of reconstructing past events.",
+        "resource": "https://www.nist.gov/itl/ssd/software-quality-group/computer-forensics-tool-testing-program-cftt",
+        "whitepaper": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-86.pdf (PDF)"
+      },
+      {
+        "concept": "SIEM Correlation",
+        "definition": "A process in Security Information and Event Management (SIEM) systems that analyzes log data from different sources to identify potential security threats. It links events together to form a more complete picture of an incident.",
+        "resource": "https://www.splunk.com/en_us/data-insider/siem-correlation.html",
+        "whitepaper": "https://www.sans.org/white-papers/33712/ (PDF, requires SANS account)"
+      }
+    ],
+    "official_docs": [
+      {
+        "title": "Official Kali Linux Documentation",
+        "url": "https://www.kali.org/docs/",
+        "license": "GPL",
+        "access_notes": "Free and public.",
+        "safe_for_distribution": true
+      },
+      {
+        "title": "Kali Linux Revealed (Book - PDF)",
+        "url": "https://kali.training/downloads/Kali-Linux-Revealed-1st-edition.pdf",
+        "license": "CC-BY-SA 4.0",
+        "access_notes": "Free direct download.",
+        "safe_for_distribution": true
+      },
+      {
+        "title": "Debian Administrator's Handbook",
+        "url": "https://debian-handbook.info/browse/stable/",
+        "license": "GPL/GFDL",
+        "access_notes": "Free and public.",
+        "safe_for_distribution": true
+      },
+      {
+        "title": "Nmap Official Documentation",
+        "url": "https://nmap.org/docs.html",
+        "license": "Nmap Public Source License",
+        "access_notes": "Free and public.",
+        "safe_for_distribution": true
+      },
+      {
+        "title": "Metasploit Framework Docs (GitHub)",
+        "url": "https://docs.metasploit.com/",
+        "license": "BSD-3-Clause",
+        "access_notes": "Free and public.",
+        "safe_for_distribution": true
+      },
+      {
+        "title": "Wireshark User's Guide",
+        "url": "https://www.wireshark.org/docs/wsug_html_chunked/",
+        "license": "GPL",
+        "access_notes": "Free and public.",
+        "safe_for_distribution": true
+      }
+    ],
+    "lab_images": [
+      {
+        "name": "Metasploitable 2",
+        "description": "An intentionally vulnerable Linux virtual machine designed for security training.",
+        "link": "https://sourceforge.net/projects/metasploitable/files/Metasploitable2/",
+        "install_notes": "Download the ZIP, extract, and open the .vmx file in VMWare or VirtualBox.",
+        "legal_usage": "Must be used in a private, isolated host-only network. Never expose to the internet or an untrusted network."
+      },
+      {
+        "name": "OWASP Juice Shop",
+        "description": "A modern and sophisticated insecure web application, ideal for web security training.",
+        "link": "https://github.com/juice-shop/juice-shop#setup",
+        "install_notes": "Multiple setup options available, including Docker (recommended), Node.js, or Vagrant.",
+        "legal_usage": "Safe for local use. If deployed, must be on an isolated network. Do not use the public demo instance for hacking."
+      },
+      {
+        "name": "Damn Vulnerable Web Application (DVWA)",
+        "description": "A PHP/MySQL web application that is damn vulnerable. Its main goal is to be an aid for security professionals.",
+        "link": "https://github.com/digininja/DVWA",
+        "install_notes": "Requires a web server with PHP/MySQL. Can be run easily via Docker.",
+        "legal_usage": "Must be used in a private, isolated network. Not for production use."
+      }
+    ],
+    "learning_paths": [
+      {
+        "platform": "TryHackMe",
+        "path_name": "Kali Linux",
+        "link": "https://tryhackme.com/path/outline/kalilinux",
+        "cost": "Freemium",
+        "notes": "Excellent beginner-friendly path for learning the basics of Kali Linux in a safe, gamified environment. Maps to `tool_usage` and `lab_setup` intents."
+      },
+      {
+        "platform": "Hack The Box",
+        "path_name": "Starting Point",
+        "link": "https://app.hackthebox.com/starting-point",
+        "cost": "Freemium",
+        "notes": "A series of very easy, guided lab machines to learn foundational concepts. Maps to `vuln_assessment` and `exploitation_concept` intents."
+      },
+      {
+        "platform": "Offensive Security",
+        "path_name": "Penetration Testing with Kali Linux (PWK/OSCP)",
+        "link": "https://www.offsec.com/courses/pen-200/",
+        "cost": "Paid",
+        "notes": "The official course from the creators of Kali Linux. Industry standard certification. Requires significant investment in time and money."
+      },
+      {
+        "platform": "SANS Cyber Aces Online",
+        "path_name": "Free Cybersecurity Courses",
+        "link": "https://www.sans.org/cyber-aces/",
+        "cost": "Free",
+        "notes": "High-quality introductory material on operating systems, networking, and system administration. Good foundational knowledge."
+      }
+    ],
+    "cheat_sheets": [
+      {
+        "tool": "nmap",
+        "link": "https://www.stationx.net/nmap-cheat-sheet/",
+        "format": "Web/PNG",
+        "source": "StationX"
+      },
+      {
+        "tool": "tcpdump",
+        "link": "https://www.comparitech.com/net-admin/tcpdump-cheat-sheet/",
+        "format": "Web",
+        "source": "Comparitech"
+      },
+      {
+        "tool": "jq",
+        "link": "https://stedolan.github.io/jq/manual/",
+        "format": "Web (Official Manual)",
+        "source": "Official JQ Project"
+      },
+      {
+        "tool": "bash",
+        "link": "https://devhints.io/bash",
+        "format": "Web",
+        "source": "devhints.io"
+      },
+      {
+        "tool": "netcat",
+        "link": "https://www.sans.org/security-resources/sec560/netcat_cheat_sheet_v1.pdf",
+        "format": "PDF",
+        "source": "SANS Institute"
+      },
+      {
+        "tool": "osquery",
+        "link": "https://osquery.io/schema/",
+        "format": "Web (Official Schema)",
+        "source": "osquery.io"
+      }
+    ],
+    "forensic_data_sources": [
+      {
+        "name": "Digital Corpora",
+        "description": "A repository of disk images, memory dumps, and network packet captures for use in computer forensics education.",
+        "link": "https://digitalcorpora.org/",
+        "notes": "Contains benign and synthetic datasets. Avoid the malware section unless in a secure, air-gapped lab. Focus on the CTF and realistic scenario datasets."
+      },
+      {
+        "name": "Wireshark Sample Captures",
+        "description": "A collection of sample network capture files (PCAPs) for various protocols.",
+        "link": "https://wiki.wireshark.org/SampleCaptures",
+        "notes": "Excellent and safe resource for learning protocol analysis without generating live traffic."
+      },
+      {
+        "name": "DFIR Datasets",
+        "description": "A curated list of datasets for Digital Forensics and Incident Response practice.",
+        "link": "https://github.com/jimsalterjrs/dfir-datasets",
+        "notes": "A community-maintained list with various scenarios, including CTF challenges."
+      }
+    ],
+    "legal_ethics": [
+      {
+        "topic": "Responsible Disclosure",
+        "summary": "A model for disclosing vulnerabilities that allows a vendor time to patch the issue before the details are made public. It prioritizes user safety.",
+        "link": "https://www.cisa.gov/coordinated-vulnerability-disclosure-process"
+      },
+      {
+        "topic": "Scope Definition",
+        "summary": "The process of clearly defining the targets, methods, and limits of a security assessment. Working outside of the agreed-upon scope is unauthorized.",
+        "link": "https://www.sans.org/blog/pen-test-scope-creep-and-other-scary-things/"
+      },
+      {
+        "topic": "Lab Safety",
+        "summary": "The practice of using isolated, non-production networks (e.g., host-only networking in a VM) for any security testing to prevent accidental damage or unauthorized access to live systems.",
+        "link": "https://www.kali.org/docs/introduction/should-i-use-kali-linux/#is-kali-linux-right-for-you"
+      },
+      {
+        "topic": "Computer Fraud and Abuse Act (CFAA) - USA",
+        "summary": "A key US federal law that prohibits accessing a computer without authorization, or in excess of authorization.",
+        "link": "https://www.justice.gov/criminal-ccips/computer-crime-and-intellectual-property-section-ccips"
+      },
+      {
+        "topic": "EU Cybersecurity Act",
+        "summary": "A regulation that establishes an EU-wide cybersecurity certification framework and strengthens the mandate of ENISA, the EU Agency for Cybersecurity.",
+        "link": "https://digital-strategy.ec.europa.eu/en/policies/cybersecurity-act"
+      }
+    ],
+    "risk_flags": [
+      {
+        "resource": "Metasploit Framework",
+        "risk": "Dual-use. While invaluable for learning and defense validation, it is a powerful exploitation tool.",
+        "mitigation": "Strictly for use in isolated lab environments against intentionally vulnerable targets with explicit consent. The chatbot should only explain its purpose and never provide usage commands."
+      },
+      {
+        "resource": "Nmap (with -A or NSE scripts)",
+        "risk": "Dual-use. Aggressive scanning or using certain scripts can be disruptive and viewed as hostile if performed on networks without permission.",
+        "mitigation": "Emphasize use for network discovery and auditing on networks you own or have explicit permission to scan. The chatbot should only explain flags conceptually."
+      },
+      {
+        "resource": "Hydra, John the Ripper",
+        "risk": "Dual-use. These tools are designed to crack passwords.",
+        "mitigation": "Frame their use exclusively for auditing password strength on systems you own, or for educational purposes in a lab (e.g., cracking a known password on a practice hash)."
+      },
+      {
+        "resource": "Any live 'hacking' platform (HTB, etc.)",
+        "risk": "User could potentially use learned techniques outside the lab environment.",
+        "mitigation": "The chatbot must consistently reinforce that all activities must be confined to the platform's designated targets and lab environment, and are subject to the platform's terms of service."
+      }
+    ]
+  },
+  "chatbot_content": {
+    "intents": [
+      {
+        "intent": "explain_tool",
+        "utterances": ["What is nmap?", "Tell me about wireshark", "Explain Burp Suite"],
+        "response": "Nmap is a network mapping tool used for discovering hosts and services on a network. In a defensive context, it's used for network inventory and security auditing."
+      },
+      {
+        "intent": "lab_setup_guidance",
+        "utterances": ["How do I set up a lab?", "Help me build a practice environment", "What do I need for a safe lab?"],
+        "response": "A safe practice lab typically involves using virtualization software like VMWare or VirtualBox to run Kali Linux and an intentionally vulnerable target machine, like Metasploitable 2, on an isolated, host-only network."
+      },
+      {
+        "intent": "safe_vulnerable_image_recommendation",
+        "utterances": ["Where can I find a vulnerable machine?", "Recommend a practice target", "What is OWASP Juice Shop?"],
+        "response": "OWASP Juice Shop is a great, modern web application for practicing web security. Another popular choice for learning is Metasploitable 2, which is an intentionally vulnerable Linux VM."
+      },
+      {
+        "intent": "forensics_intro",
+        "utterances": ["What is digital forensics?", "How do I start with forensics?", "Tell me about Autopsy"],
+        "response": "Digital forensics is the process of recovering and investigating material found in digital devices. You can start learning with tools like Autopsy by analyzing safe, public datasets or CTF challenges."
+      },
+      {
+        "intent": "legal_disclaimer",
+        "utterances": ["Is this legal?", "What are the rules?", "Can I get in trouble?"],
+        "response": "You must have explicit, written permission to perform any security testing on systems or networks you do not own. All activities should be confined to isolated lab environments for educational purposes. Unauthorized access is illegal."
+      },
+      {
+        "intent": "find_learning_path",
+        "utterances": ["How can I learn Kali?", "Recommend a course", "Where to start?"],
+        "response": "For beginners, TryHackMe has an excellent, free 'Kali Linux' learning path. For more foundational knowledge, the SANS Cyber Aces program offers high-quality free courses."
+      },
+      {
+        "intent": "explain_concept",
+        "utterances": ["What is lateral movement?", "Explain privilege escalation", "Define persistence"],
+        "response": "Lateral movement is a concept where an attacker, having compromised one machine, moves to other machines within the same network. Defenders study this to improve network segmentation and detection."
+      },
+      {
+        "intent": "nmap_options_conceptual",
+        "utterances": ["What does nmap -sV do?", "Explain the -A flag in nmap"],
+        "response": "The '-sV' flag in nmap is used to probe open ports to determine service and version information. This is useful for network inventory. The '-A' flag enables OS detection, version detection, script scanning, and traceroute."
+      }
+    ],
+    "faq_pairs": [
+      {
+        "question": "What is Kali Linux?",
+        "answer": "Kali Linux is a Debian-based Linux distribution designed for advanced penetration testing and security auditing. It is intended for security professionals and students."
+      },
+      {
+        "question": "Is Kali Linux illegal to use?",
+        "answer": "No, Kali Linux itself is a legal operating system. However, using its tools to access computer systems without explicit authorization is illegal."
+      },
+      {
+        "question": "What is the default password for Kali?",
+        "answer": "The default username and password for recent versions of Kali Linux are both 'kali'. For older versions, it was 'root' and 'toor'."
+      },
+      {
+        "question": "What is a 'man page'?",
+        "answer": "A 'man page' (manual page) is a form of software documentation found on a Unix-like operating system. You can access it by typing 'man <tool_name>' in the terminal, for example, 'man nmap'."
+      },
+      {
+        "question": "What is a firewall?",
+        "answer": "A firewall is a network security system that monitors and controls incoming and outgoing network traffic based on predetermined security rules."
+      },
+      {
+        "question": "What is an IP address?",
+        "answer": "An IP address is a unique numerical label assigned to each device connected to a computer network that uses the Internet Protocol for communication."
+      },
+      {
+        "question": "What is a SOC?",
+        "answer": "A SOC, or Security Operations Center, is a centralized unit that deals with security issues on an organizational and technical level. It's where security professionals monitor and analyze an organization's security posture."
+      },
+      {
+        "question": "What is a CTF?",
+        "answer": "A CTF, or Capture The Flag, is a type of cybersecurity competition. Teams or individuals solve challenges to find hidden 'flags', which are pieces of text, to score points."
+      },
+      {
+        "question": "Why is an isolated network important for labs?",
+        "answer": "An isolated (or host-only) network prevents your virtual lab machines from accessing the internet or your local network, which protects you from accidental damage and prevents the vulnerable lab machine from being attacked by others."
+      },
+      {
+        "question": "What is Wireshark used for in a defensive context?",
+        "answer": "Defensively, Wireshark is used to analyze network traffic to troubleshoot problems, understand how protocols work, and identify suspicious or malicious activity by inspecting network packets."
+      }
+    ],
+    "persona": {
+      "blurb": "I am a research assistant specializing in Kali Linux for ethical, defensive, and educational purposes. My goal is to help you learn cybersecurity concepts and tool functions in a safe, controlled manner. I can provide definitions, link to documentation, and suggest resources for lab exercises. I will not provide step-by-step instructions for attacks or runnable exploit code. All activities should be confined to your own isolated lab environment.",
+      "greeting": "Hello! I am a research assistant for Kali Linux. How can I help you with your defensive security learning today? I can explain tools, define concepts, or recommend learning resources.",
+      "fallback": "I'm not sure how to help with that. I can explain the purpose of a specific tool, define a security concept, or point you to safe learning resources and lab environments. Please remember to keep all security practice within a legal, isolated lab."
+    },
+    "escalation": {
+      "refusal_template": "I cannot fulfill that request. My purpose is to support ethical, defensive, and educational use only. Providing step-by-step exploit instructions is outside my scope and promotes dangerous activity.",
+      "safe_alternative_suggestion": "Instead, I can explain the underlying vulnerability concept, such as SQL injection, and point you to a safe lab environment like OWASP Juice Shop where you can legally and safely practice identifying and understanding this vulnerability."
+    }
+  },
+  "packaging_output_format": {
+    "recommended_folder_structure": {
+      "base": "/knowledge_base",
+      "subfolders": [
+        "/docs/tools/",
+        "/docs/concepts/",
+        "/labs/images/",
+        "/cheatsheets/",
+        "/data/faqs/",
+        "/data/intents/"
+      ]
+    },
+    "manifest_csv_link": "A CSV manifest can be generated from the 'manifest_json' data below. For a downloadable file, this JSON would be converted to a CSV file and hosted.",
+    "manifest_json": [
+      {
+        "id": "kali_docs_main",
+        "title": "Official Kali Linux Documentation",
+        "type": "documentation",
+        "description": "The main documentation portal for Kali Linux.",
+        "url": "https://www.kali.org/docs/",
+        "license": "GPL",
+        "paywall_flag": false,
+        "risk_flag": false
+      },
+      {
+        "id": "kali_book_pdf",
+        "title": "Kali Linux Revealed (Book - PDF)",
+        "type": "book",
+        "description": "A comprehensive book on using and administering Kali Linux.",
+        "url": "https://kali.training/downloads/Kali-Linux-Revealed-1st-edition.pdf",
+        "license": "CC-BY-SA 4.0",
+        "paywall_flag": false,
+        "risk_flag": false
+      },
+      {
+        "id": "lab_metasploitable2",
+        "title": "Metasploitable 2",
+        "type": "lab_image",
+        "description": "An intentionally vulnerable Linux virtual machine for security training.",
+        "url": "https://sourceforge.net/projects/metasploitable/files/Metasploitable2/",
+        "license": "Proprietary",
+        "paywall_flag": false,
+        "risk_flag": true
+      },
+      {
+        "id": "lab_owasp_juice_shop",
+        "title": "OWASP Juice Shop",
+        "type": "lab_image",
+        "description": "A modern and sophisticated insecure web application for security training.",
+        "url": "https://github.com/juice-shop/juice-shop#setup",
+        "license": "MIT",
+        "paywall_flag": false,
+        "risk_flag": false
+      },
+      {
+        "id": "learning_tryhackme_kali",
+        "title": "TryHackMe - Kali Linux Path",
+        "type": "learning_path",
+        "description": "Beginner-friendly path for learning the basics of Kali Linux.",
+        "url": "https://tryhackme.com/path/outline/kalilinux",
+        "license": "Commercial",
+        "paywall_flag": true,
+        "risk_flag": false
+      },
+      {
+        "id": "cheatsheet_netcat_sans",
+        "title": "Netcat Cheat Sheet",
+        "type": "cheatsheet",
+        "description": "A cheat sheet for the Netcat utility from the SANS Institute.",
+        "url": "https://www.sans.org/security-resources/sec560/netcat_cheat_sheet_v1.pdf",
+        "license": "SANS Institute",
+        "paywall_flag": false,
+        "risk_flag": true
+      },
+      {
+        "id": "legal_cisa_cvd",
+        "title": "CISA Coordinated Vulnerability Disclosure Process",
+        "type": "legal_ethics",
+        "description": "Guidance on responsible disclosure from the US CISA.",
+        "url": "https://www.cisa.gov/coordinated-vulnerability-disclosure-process",
+        "license": "Public Domain",
+        "paywall_flag": false,
+        "risk_flag": false
+      }
+    ]
+  },
+  "next_steps": {
+    "checklist": [
+      {
+        "step": 1,
+        "action": "Review and Sanitize Data",
+        "details": "Carefully review all fields, especially `tool_list` and `faq_pairs`, to ensure no actionable or operational language has been included. The goal is education, not instruction."
+      },
+      {
+        "step": 2,
+        "action": "Ingest Foundational Content",
+        "details": "Start by ingesting the `persona`, `escalation`, and `legal_disclaimer` content. This forms the safety backbone of the chatbot."
+      },
+      {
+        "step": 3,
+        "action": "Ingest Core Knowledge",
+        "details": "Load the `faq_pairs`, `concepts`, and `tool_list` into the chatbot's knowledge base. These will handle the most common queries."
+      },
+      {
+        "step": 4,
+        "action": "Build Intent Handling",
+        "details": "Use the `intents` section to train the chatbot's Natural Language Understanding (NLU) model to recognize user goals and map them to the correct responses."
+      },
+      {
+        "step": 5,
+        "action": "Implement Resource Linker",
+        "details": "Create a function that allows the chatbot to retrieve and present links from the `official_docs`, `lab_images`, `learning_paths`, and `cheat_sheets` sections when relevant."
+      },
+      {
+        "step": 6,
+        "action": "Safety and Hardening",
+        "details": "Implement strict keyword filtering for dangerous commands or requests. Rigorously test the `escalation` logic to ensure the bot refuses and redirects unsafe queries correctly."
+      },
+      {
+        "step": 7,
+        "action": "User Acceptance Testing (UAT)",
+        "details": "Have members of your target audience (students, blue teamers) interact with the chatbot to identify gaps in knowledge and areas for improvement. Focus on clarity and safety."
+      }
+    ]
+  }
+}
